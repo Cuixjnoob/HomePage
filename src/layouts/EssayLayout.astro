@@ -1,0 +1,11 @@
+---
+import SiteLayout from './SiteLayout.astro';
+
+const { title } = Astro.props.frontmatter;
+---
+
+<SiteLayout title={title} active="essays" current="location">
+  <article class="essay-reading">
+    <slot />
+  </article>
+</SiteLayout>

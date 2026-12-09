@@ -1,0 +1,19 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+
+const essays = Object.entries(import.meta.glob('../essays/*.md', { eager: true }));
+---
+
+<SiteLayout title="个人随笔" active="essays">
+  <h1 class="page-title">个人随笔</h1>
+  <ul class="essay-list">
+    {essays.map(([file, essay]) => (
+      <li>
+        <a class="essay-entry" href={file.replace(/\.md$/, '.html')}>
+          <h2>{essay.frontmatter.title}</h2>
+          {essay.frontmatter.description && <p>{essay.frontmatter.description}</p>}
+        </a>
+      </li>
+    ))}
+  </ul>
+</SiteLayout>

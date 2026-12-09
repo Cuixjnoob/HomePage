@@ -1,0 +1,40 @@
+---
+const { title, active, current = 'page' } = Astro.props;
+const isHome = active === 'home';
+const root = isHome ? './' : '../';
+const documentTitle = isHome ? title : `${title} · 崔行骥`;
+const navigation = [
+  { id: 'home', label: '首页', file: 'index.html' },
+  { id: 'works', label: '代表作', file: 'pages/works.html' },
+  { id: 'questions', label: '研究问题', file: 'pages/questions.html' },
+  { id: 'notes', label: '学习笔记', file: 'pages/notes.html' },
+  { id: 'essays', label: '个人随笔', file: 'pages/essays.html' },
+];
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{documentTitle}</title>
+    <link rel="stylesheet" href={`${root}styles.css`}>
+  </head>
+  <body>
+    <header class="page-width site-header">
+      <nav class="site-nav" aria-label="主导航">
+        {navigation.map(item => (
+          <a
+            href={`${root}${item.file}`}
+            class:list={{ 'home-link': item.id === 'home' }}
+            aria-current={item.id === active ? current : undefined}
+          >{item.label}</a>
+        ))}
+      </nav>
+    </header>
+
+    <main class:list={['page-width', { 'content-page': !isHome }]}>
+      <slot />
+    </main>
+  </body>
+</html>

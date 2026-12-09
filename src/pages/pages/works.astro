@@ -1,0 +1,18 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { frontmatter } from '../index.md';
+
+const { englishName, featured } = frontmatter;
+---
+
+<SiteLayout title="代表作" active="works">
+  <h1 class="page-title">代表作</h1>
+  <article class="publication">
+    <h2 lang="en">{featured.title}</h2>
+    <p class="publication-meta">
+      <span lang="en">{englishName}</span>
+      <time datetime={featured.year}>{featured.year}</time>
+      <a href={featured.arxiv} lang="en" aria-label="AugRelNet on arXiv">arXiv</a>
+    </p>
+  </article>
+</SiteLayout>

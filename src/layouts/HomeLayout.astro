@@ -1,0 +1,38 @@
+---
+import SiteLayout from './SiteLayout.astro';
+
+const { title, englishName, contacts, featured } = Astro.props.frontmatter;
+---
+
+<SiteLayout title={title} active="home">
+  <section class="home-profile" aria-labelledby="profile-name">
+    <h1 class="home-name" id="profile-name">
+      {title}{' '}
+      <span class="english-name" lang="en">{englishName}</span>
+    </h1>
+    <div class="profile-intro">
+      <slot />
+    </div>
+
+    <dl class="profile-links" aria-label="联系方式">
+      {contacts.map(contact => (
+        <div>
+          <dt lang={contact.lang}>{contact.label}</dt>
+          <dd><a href={contact.href} lang={contact.lang}>{contact.text}</a></dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="featured-work" aria-labelledby="featured-title">
+    <h2 id="featured-title">代表作</h2>
+    <article class="work-preview">
+      <h3 class="work-title" lang="en"><a href="pages/works.html">{featured.title}</a></h3>
+      <time class="work-year" datetime={featured.year}>{featured.year}</time>
+      <p class="work-summary">{featured.summary}</p>
+      <p class="publication-meta">
+        <a href={featured.arxiv} lang="en" aria-label="AugRelNet on arXiv">arXiv</a>
+      </p>
+    </article>
+  </section>
+</SiteLayout>
